@@ -1,0 +1,296 @@
+<DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Health Prediction App</title>
+
+<!-- Bootstrap CSS -->
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+>
+
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+
+<nav class="navbar navbar-dark bg-dark shadow">
+<div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">
+        AI Healthcare Prediction System
+    </span>
+
+</div>
+</nav>
+
+<div class="container mt-5">
+
+<!-- Heading -->
+
+<h1 class="text-center mb-3 fw-bold text-primary">
+    Health Prediction Dashboard
+</h1>
+
+
+<!-- Main Card -->
+
+<div class="card shadow p-4">
+
+    <!-- Add Patient Form -->
+
+    <h3
+    class="mb-3"
+    id="records"
+>
+    Patient Records
+</h3>
+
+
+    <form action="/add" method="POST">
+
+        <!-- Row 1 -->
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Date of Birth
+                </label>
+
+                <input
+                    type="date"
+                    name="dob"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <!-- Row 2 -->
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Glucose
+                </label>
+
+                <input
+                    type="number"
+                    step="0.1"
+                    name="glucose"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <!-- Row 3 -->
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Haemoglobin
+                </label>
+
+                <input
+                    type="number"
+                    step="0.1"
+                    name="haemoglobin"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Cholesterol
+                </label>
+
+                <input
+                    type="number"
+                    step="0.1"
+                    name="cholesterol"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <!-- Submit Button -->
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Predict & Save
+        </button>
+
+    </form>
+
+    <hr class="my-4">
+
+    <!-- Patient Records -->
+
+    <h3 class="mb-3">
+        Patient Records
+    </h3>
+
+    <table class="table table-hover table-bordered align-middle">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Full Name</th>
+
+                <th>Email</th>
+
+                <th>Glucose</th>
+
+                <th>Haemoglobin</th>
+
+                <th>Cholesterol</th>
+
+                <th>Remarks</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for patient in patients %}
+
+            <tr>
+
+                <td>{{ patient.id }}</td>
+
+                <td>{{ patient.full_name }}</td>
+
+                <td>{{ patient.email }}</td>
+
+                <td>{{ patient.glucose }}</td>
+
+                <td>{{ patient.haemoglobin }}</td>
+
+                <td>{{ patient.cholesterol }}</td>
+
+                <td>
+
+{% if patient.remarks == 'Healthy' %}
+
+    <span class="badge bg-success">
+        {{ patient.remarks }}
+    </span>
+
+{% elif patient.remarks == 'Pre-Diabetes' %}
+
+    <span class="badge bg-warning text-dark">
+        {{ patient.remarks }}
+    </span>
+
+{% else %}
+
+    <span class="badge bg-danger">
+        {{ patient.remarks }}
+    </span>
+
+{% endif %}
+
+
+</td>
+
+                <td>
+
+
+<a
+    href="/edit/{{ patient.id }}"
+    class="btn btn-warning btn-sm"
+>
+    Edit
+</a>
+
+<a
+    onclick="return confirm('Are you sure you want to delete this patient?')"
+    href="/delete/{{ patient.id }}"
+    class="btn btn-danger btn-sm"
+>
+    Delete
+</a>
+
+
+</td>
+
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
